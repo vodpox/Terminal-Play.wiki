@@ -26,4 +26,6 @@ Now run the example to test it.
 $ ./game
 ```
 
-Use arrow buttons to move 'player' around or q to exit.
+Use arrow buttons to move player around or q to exit.
+
+Congratulations! You have a working copy of Terminal Play installed. Now you'll probably want to check out the [basic usage tutorial](Tutorial).
