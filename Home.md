@@ -4,3 +4,4 @@ Terminal Play is a C++ framework/game engine for Terminal/Console/CLI/TTY/text b
 * [Installation tutorial](Installing)
 * [Basic usage tutorial](Tutorial)
 * [API reference](Reference)
+* [Upcoming features](Upcoming)
