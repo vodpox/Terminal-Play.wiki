@@ -127,6 +127,7 @@ We should add a way to control our character. Let's use arrow keys for that. We 
 For checking if some button was pressed well use `bool isButtonDown(tplay::Keyboard)` function from `game->input`. The only parameter it takes is of type `tplay::Keyboard`. That is the key that we want to check. Check the [API reference](Reference) for more information.
 
 To quit the game we'll use `game`'s function `void quit()`. As you can guess it'll just quit the game. To move the player we'll just manipulate the two `int`s we created before.
+
 ```C++
 class ExampleScene : public tplay::Scene {
 	public:
@@ -179,7 +180,7 @@ class ExampleScene : public tplay::Scene {
 };
 ```
 
-If you try  the game now you should see a moving @ symbol which represents our player. One more thing that we could do is to center the camera on player. If we add this right now it will seem like the player is just stuck in the middle and not moving. That is because we don't have anything else drawn on the screen! We'll take care of that in the upcoming part of this tutorial named 'fancy graphics'.
+If you try  the game now you should see a moving @ symbol which represents our player. You can also see that it starts in the 5th column from the left and 5th row from the bottom - this demonstrates how the camera works. Since we didn't move it it's at (0:0). One thing that we could do is to center the camera on player. If we add this right now it will seem like the player is just stuck in the middle and not moving. That is because we don't have anything else drawn on the screen! We'll take care of that in the upcoming part of this tutorial named 'fancy graphics'.
 
 To center the camera we'll use three functions from `game->graphics`: `int getTerminalSizeX()`, `int getTerminalSizeY()` and `void setCameraCoordinates(int, int)`. These are pretty self-explanatory.
 
@@ -223,7 +224,7 @@ Now try to walk around or resize the terminal while you play. UI stays in the bo
 
 ### Fancy graphics
 
-In this part of the tutorial we'll format the text that we add to screen. Tutorial will show you how to print X and Y axis from the (0:0) coordinates but you can try something more interesting.
+In this part of the tutorial we'll format the text that we add to screen. Tutorial will show you how to print XY axis around the (0:0) coordinates. If you're feeling creative you can try something a bit more interesting.
 
 Things on screen are drawn in order they are added. That means that the last thing you add will always be on top of other things. We want the player to always show so we'll add the axis before we add player.
 
