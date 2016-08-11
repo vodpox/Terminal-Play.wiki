@@ -1,7 +1,7 @@
 ## These features are planned for 1.0.0 release:
 
 ### Graphics
-- [ ] New functionality for drawing: AddToScreen() would use camera's coordintates and AddToWorld() would use worlds coordinates (current AddToScreen functionality)
+- [x] New functionality for drawing: AddToScreen() would use camera's coordintates and AddToWorld() would use worlds coordinates (current AddToScreen functionality)
 - [ ] Non global cameras (each scene will have separate camera coordinates)
 
 ### Other
