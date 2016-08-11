@@ -200,10 +200,137 @@ class ExampleScene : public tplay::Scene {
 
 ### Fancy graphics
 
-*this part of tutorial is coming soon...*
+In this part of the tutorial we'll format the text that we add to screen. Tutorial will show you how to print X and Y axis from the (0:0) coordinates but you can try something more interesting.
 
-Last thing that should be mentioned is that if this was a real project we have should put Scenes in their own files and have classes for things like player. This concludes the tutorial.
+Things on screen are drawn in order they are added. That means that the last thing you add will always be on top of other things. We want the player to always show so we'll add the axis before we add player.
+
+Let' start off by drawing two horizontal lines with arrow heads in their ends and a + where they meet.
+```C++
+class ExampleScene : public tplay::Scene {
+	public:
+		// ...
+		
+		void draw() {
+			// Centre camera on player
+			game->graphics.setCameraCoordinates(x - (game->graphics.getTerminalSizeX() / 2), y - (game->graphics.getTerminalSizeY() / 2));
+			
+			// Draw axis from (0, 0)
+			// X axis
+			for (int i = -39; i < 40; i++) {
+				game->graphics.addToScreen(i, 0, "-");
+			}
+			game->graphics.addToScreen(40, 0, ">");
+			
+			// Y axis
+			for (int i = -19; i < 20; i++) {
+				game->graphics.addToScreen(0, i, "|");
+			}
+			game->graphics.addToScreen(0, 20, "^");
+			
+			// Middle point
+			game->graphics.addToScreen(0, 0, " ");
+			
+			// Player
+			game->graphics.addToScreen(x, y, "@");
+		}
+};
+
+```
+
+Now let's add some colors! We will use function `void setFormat(tplay:::Format)` from `game->graphics` to set various formats and function `void resetFormat()` to clear it (also from `game->graphics`). Check out the [API reference](Reference) for more info and to see what formats you can use.
+
+```C++
+class ExampleScene : public tplay::Scene {
+	public:
+		// ...
+		
+		void draw() {
+			// Centre camera on player
+			game->graphics.setCameraCoordinates(x - (game->graphics.getTerminalSizeX() / 2), y - (game->graphics.getTerminalSizeY() / 2));
+			
+			// Draw axis from (0, 0)
+			// X axis
+			game->graphics.setFormat(tplay::Format::FOREGROUND_BLUE);
+			for (int i = -39; i < 40; i++) {
+				game->graphics.addToScreen(i, 0, "-");
+			}
+			game->graphics.setFormat(tplay::Format::BOLD);
+			game->graphics.addToScreen(40, 0, ">");
+			game->graphics.resetFormat();
+			
+			// Y axis
+			game->graphics.setFormat(tplay::Format::FOREGROUND_RED);
+			for (int i = -19; i < 20; i++) {
+				game->graphics.addToScreen(0, i, "|");
+			}
+			game->graphics.setFormat(tplay::Format::BOLD);
+			game->graphics.addToScreen(0, 20, "^");
+			game->graphics.resetFormat();
+			
+			// Middle point
+			game->graphics.setFormat(tplay::Format::BACKGROUND_GREEN);
+			game->graphics.addToScreen(0, 0, " ");
+			game->graphics.resetFormat();
+			
+			// Player
+			game->graphics.addToScreen(x, y, "@");
+		}
+};
+
+```
+
+Remember that  you can set multiple formats at once (like we did with the arrow heads). `void resetFormat()` will clear all of it. If you want to unset only one format use `void unsetFormat(tplay::Format)` (you can probably guess that it's from `game->graphics` too).
+
+Lets  invert the background/foreground colors of the axis if they are in negative X or Y coordinates.
+
+```C++
+class ExampleScene : public tplay::Scene {
+	public:
+		// ...
+		
+		void draw() {
+			// Centre camera on player
+			game->graphics.setCameraCoordinates(x - (game->graphics.getTerminalSizeX() / 2), y - (game->graphics.getTerminalSizeY() / 2));
+			
+			// Draw axis from (0, 0)
+			// X axis
+			game->graphics.setFormat(tplay::Format::FOREGROUND_BLUE);
+			for (int i = -39; i < 40; i++) {
+				if (i < 0) game->graphics.setFormat(tplay::Format::NEGATIVE);
+				game->graphics.addToScreen(i, 0, "-");
+				if (i < 0) game->graphics.unsetFormat(tplay::Format::NEGATIVE);
+			}
+			game->graphics.setFormat(tplay::Format::BOLD);
+			game->graphics.addToScreen(40, 0, ">");
+			game->graphics.resetFormat();
+			
+			// Y axis
+			game->graphics.setFormat(tplay::Format::FOREGROUND_RED);
+			for (int i = -19; i < 20; i++) {
+				if (i < 0) game->graphics.setFormat(tplay::Format::NEGATIVE);
+				game->graphics.addToScreen(0, i, "|");
+				if (i < 0) game->graphics.unsetFormat(tplay::Format::NEGATIVE);
+			}
+			game->graphics.setFormat(tplay::Format::BOLD);
+			game->graphics.addToScreen(0, 20, "^");
+			game->graphics.resetFormat();
+			
+			// Middle point
+			game->graphics.setFormat(tplay::Format::BACKGROUND_GREEN);
+			game->graphics.addToScreen(0, 0, " ");
+			game->graphics.resetFormat();
+			
+			// Player
+			game->graphics.addToScreen(x, y, "@");
+		}
+};
+
+```
+
+And that is how you format your text.
+
+Last thing that should be mentioned in this tutorial (even if it's pretty obvious for experienced programmers) is that if this was a real project we have should put Scenes in their own files and have separate classes for things like player (or enemies). This concludes the tutorial.
 
 Congratulations! You just finished Terminal Play's tutorial! This should have been enough to get you started. Have fun using Terminal Play!
 
-Check out the [API reference](Reference) if need information on specific Terminal Play features (eg. what keyboard input can you use).
+Check out the [API reference](Reference) if you need information on specific Terminal Play features.
