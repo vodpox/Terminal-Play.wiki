@@ -105,7 +105,7 @@ We'll start off by including `Input.h` and `Graphics.h`. These will let us use I
 #include "Graphics.h"
 ```
 
-### Adding player
+### Adding player and UI
 
 First feature that we'll add to this game is the player. Start off by adding two `int`s to the scene that will represent player's coordinates.
 ```C++
@@ -159,9 +159,9 @@ class ExampleScene : public tplay::Scene {
 }
 ```
 
-If you would build and run the project now (by running `make` and then `./game`) you could use q to quit but wouldn't see the player. This is because we didn't draw anything yet with the  coordinates that we have. Let's do that just now by using `void addToScreen(int, int, std::string)` function from `game->graphics`.
+If you would build and run the project now (by running `make` and then `./game`) you could use q to quit but wouldn't see the player. This is because we didn't draw anything yet with the  coordinates that we have. Let's do that just now by using `void addToWorld(int, int, std::string)` function from `game->graphics`.
 
-The first two parameters are world coordinates (not screen!) where first letter of our text will be placed. Third parameter is the text (single character in our case). Please note that currently this text is can't be escaped so you can't write special characters but this functionality is planned in near future.
+The first two parameters are world coordinates where first letter of our text will be placed. Third parameter is the text (single character in our case). Please note that currently this text is can't be escaped so you can't write special characters but this functionality is planned in near future.
 
 Make sure to add it in draw() function or else it might not work properly!
 ```C++
@@ -174,7 +174,7 @@ class ExampleScene : public tplay::Scene {
 		
 		void draw() {
 			// Player
-			game->graphics.addToScreen(x, y, "@");
+			game->graphics.addToWorld(x, y, "@");
 		}
 };
 ```
@@ -193,10 +193,33 @@ class ExampleScene : public tplay::Scene {
 			game->graphics.setCameraCoordinates(x - (game->graphics.getTerminalSizeX() / 2), y - (game->graphics.getTerminalSizeY() / 2));
 			
 			// Player
-			game->graphics.addToScreen(x, y, "@");
+			game->graphics.addToWorld(x, y, "@");
 		}
 };
 ```
+
+Last thing that we will add is UI. It's pretty simple to do that by using `void addToScreen(int, int, std::string)` from `game->graphics`. It uses cameras coordinates rather than world's. This means that text at (0, 0) will always be drawn from the bottom left corner of the screen.
+
+Here we also use `int getTerminalSizeX()` from `game->graphics` to get the width of our terminal so we can properly center our UI element. Of course there is also `int getTerminalSizeX()` to get the height.
+
+```C++
+class ExampleScene : public tplay::Scene {
+	public:
+		// ...
+		
+		void draw() {
+			// ...
+			
+			// Player
+			game->graphics.addToWorld(x, y, "@");
+			
+			// UI
+			game->graphics.addToScreen(game->graphics.getTerminalSizeX() / 2 - 6, 0, "Health: 100%");
+		}
+};
+```
+
+Now try to walk around or resize the terminal while you play. UI stays in the bottom center of the terminal whatever we do!
 
 ### Fancy graphics
 
@@ -217,27 +240,32 @@ class ExampleScene : public tplay::Scene {
 			// Draw axis from (0, 0)
 			// X axis
 			for (int i = -39; i < 40; i++) {
-				game->graphics.addToScreen(i, 0, "-");
+				game->graphics.addToWorld(i, 0, "-");
 			}
-			game->graphics.addToScreen(40, 0, ">");
+			game->graphics.addToWorld(40, 0, ">");
 			
 			// Y axis
 			for (int i = -19; i < 20; i++) {
-				game->graphics.addToScreen(0, i, "|");
+				game->graphics.addToWorld(0, i, "|");
 			}
-			game->graphics.addToScreen(0, 20, "^");
+			game->graphics.addToWorld(0, 20, "^");
 			
 			// Middle point
-			game->graphics.addToScreen(0, 0, " ");
+			game->graphics.addToWorld(0, 0, " ");
 			
 			// Player
-			game->graphics.addToScreen(x, y, "@");
+			game->graphics.addToWorld(x, y, "@");
+			
+			// UI
+			game->graphics.addToScreen(game->graphics.getTerminalSizeX() / 2 - 6, 0, "Health: 100%");
 		}
 };
 
 ```
 
-Now let's add some colors! We will use function `void setFormat(tplay:::Format)` from `game->graphics` to set various formats and function `void resetFormat()` to clear it (also from `game->graphics`). Check out the [API reference](Reference) for more info and to see what formats you can use.
+Now let's add some colors and effects! We will use function `void setFormat(tplay:::Format)` from `game->graphics` to set various formats and function `void resetFormat()` to clear it (also from `game->graphics`). Check out the [API reference](Reference) for more info and to see what formats you can use.
+
+Don't worry that in the end we don't reset our format - it's done automatically for us!
 
 ```C++
 class ExampleScene : public tplay::Scene {
@@ -252,28 +280,32 @@ class ExampleScene : public tplay::Scene {
 			// X axis
 			game->graphics.setFormat(tplay::Format::FOREGROUND_BLUE);
 			for (int i = -39; i < 40; i++) {
-				game->graphics.addToScreen(i, 0, "-");
+				game->graphics.addToWorld(i, 0, "-");
 			}
 			game->graphics.setFormat(tplay::Format::BOLD);
-			game->graphics.addToScreen(40, 0, ">");
+			game->graphics.addToWorld(40, 0, ">");
 			game->graphics.resetFormat();
 			
 			// Y axis
 			game->graphics.setFormat(tplay::Format::FOREGROUND_RED);
 			for (int i = -19; i < 20; i++) {
-				game->graphics.addToScreen(0, i, "|");
+				game->graphics.addToWorld(0, i, "|");
 			}
 			game->graphics.setFormat(tplay::Format::BOLD);
-			game->graphics.addToScreen(0, 20, "^");
+			game->graphics.addToWorld(0, 20, "^");
 			game->graphics.resetFormat();
 			
 			// Middle point
 			game->graphics.setFormat(tplay::Format::BACKGROUND_GREEN);
-			game->graphics.addToScreen(0, 0, " ");
+			game->graphics.addToWorld(0, 0, " ");
 			game->graphics.resetFormat();
 			
 			// Player
-			game->graphics.addToScreen(x, y, "@");
+			game->graphics.addToWorld(x, y, "@");
+			
+			// UI
+			game->graphics.setFormat(tplay::Format::NEGATIVE);
+			game->graphics.addToScreen(game->graphics.getTerminalSizeX() / 2 - 6, 0, "Health: 100%");
 		}
 };
 
@@ -297,31 +329,35 @@ class ExampleScene : public tplay::Scene {
 			game->graphics.setFormat(tplay::Format::FOREGROUND_BLUE);
 			for (int i = -39; i < 40; i++) {
 				if (i < 0) game->graphics.setFormat(tplay::Format::NEGATIVE);
-				game->graphics.addToScreen(i, 0, "-");
+				game->graphics.addToWorld(i, 0, "-");
 				if (i < 0) game->graphics.unsetFormat(tplay::Format::NEGATIVE);
 			}
 			game->graphics.setFormat(tplay::Format::BOLD);
-			game->graphics.addToScreen(40, 0, ">");
+			game->graphics.addToWorld(40, 0, ">");
 			game->graphics.resetFormat();
 			
 			// Y axis
 			game->graphics.setFormat(tplay::Format::FOREGROUND_RED);
 			for (int i = -19; i < 20; i++) {
 				if (i < 0) game->graphics.setFormat(tplay::Format::NEGATIVE);
-				game->graphics.addToScreen(0, i, "|");
+				game->graphics.addToWorld(0, i, "|");
 				if (i < 0) game->graphics.unsetFormat(tplay::Format::NEGATIVE);
 			}
 			game->graphics.setFormat(tplay::Format::BOLD);
-			game->graphics.addToScreen(0, 20, "^");
+			game->graphics.addToWorld(0, 20, "^");
 			game->graphics.resetFormat();
 			
 			// Middle point
 			game->graphics.setFormat(tplay::Format::BACKGROUND_GREEN);
-			game->graphics.addToScreen(0, 0, " ");
+			game->graphics.addToWorld(0, 0, " ");
 			game->graphics.resetFormat();
 			
 			// Player
-			game->graphics.addToScreen(x, y, "@");
+			game->graphics.addToWorld(x, y, "@");
+			
+			// UI
+			game->graphics.setFormat(tplay::Format::NEGATIVE);
+			game->graphics.addToScreen(game->graphics.getTerminalSizeX() / 2 - 6, 0, "Health: 100%");
 		}
 };
 
