@@ -2,10 +2,11 @@
 
 ### Graphics
 - [x] New functionality for drawing: AddToScreen() would use camera's coordintates and AddToWorld() would use worlds coordinates (current AddToScreen functionality)
+- [ ] Rework cameras (cameras will be a separate object)
 
 ### Other
 - [ ] Full documentation
-- [ ] Easy way to track time
+- [ ] onEnter() function in Scene that would be called each time when that Scene is set as current
 
 
 ## These features are planned in the future:
@@ -14,9 +15,3 @@
 - Web
 - Standalone app for desktop
 - Windows
-
-### Graphics
-- Rework cameras (cameras will be a separate object)
-
-### Other
-- onEnter() function in Scene that would be called when each time that Scene is set as current
