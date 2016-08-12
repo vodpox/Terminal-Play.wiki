@@ -2,7 +2,6 @@
 
 ### Graphics
 - [x] New functionality for drawing: AddToScreen() would use camera's coordintates and AddToWorld() would use worlds coordinates (current AddToScreen functionality)
-- [ ] Non global cameras (each scene will have separate camera coordinates)
 
 ### Other
 - [ ] Full documentation
@@ -15,6 +14,9 @@
 - Web
 - Standalone app for desktop
 - Windows
+
+### Graphics
+- Rework cameras (cameras will be a separate object)
 
 ### Other
 - onEnter() function in Scene that would be called when each time that Scene is set as current
