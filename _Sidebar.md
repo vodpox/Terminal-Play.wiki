@@ -1,5 +1,5 @@
 ### [Home](Home)
-- [Installation](Installation)
+- [Installation](Installing)
 - [Tutorial](Tutorial)
 
 ### [API reference](Reference)
