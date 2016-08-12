@@ -1,4 +1,4 @@
-This enumeration represents all the keystrokes that can be  interpreted by Terminal Play. Expect this list to expand in the future. Current this input can be handled:
+This enumeration represents all the keystrokes that can be  interpreted by Terminal Play. Expect this list to expand in the future. Currently this input can be handled:
 
 ### Letters (case insensitive):
 `A`, `B`, `C`, `D`, `E`, `F`, `G`, `H`, `I`, `J`, `K`, `L`, `M`, `N`, `O`, `P`, `Q`, `R`, `S`, `T`, `U`, `V`, `W`, `X`, `Y`, `Z`.
