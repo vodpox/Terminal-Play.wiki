@@ -4,7 +4,7 @@
 - [Upcoming features](Upcoming)
 
 ### [API reference](Reference)
-- [Camera](Camera)
+- [Camera](Camera) _(upcoming feature in 1.0.0 release)_
 - [Game](Game)
 - [Graphics](Graphics)
 - [Input](Input)
