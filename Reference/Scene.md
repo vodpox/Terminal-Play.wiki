@@ -8,11 +8,11 @@ This scene's camera. See it's reference on how to use it.
 ### Functions
 - `virtual void onEnter()`
 
-You can overload this function when writing your scene. This function is called every time Scene is set as current scene.
+You can overload this function when writing your scene. This function is called every time Scene is set as current scene. It's called after `onExit()`
 
 - `virtual void onExit()`
 
-You can overload this function when writing your scene. This function is called every time Scene this scene becomes no longer set as current.
+You can overload this function when writing your scene. This function is called every time Scene this scene becomes no longer set as current. It's called before `onEnter()`.
 
 - `virtual void update()`
 
