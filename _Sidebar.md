@@ -1,6 +1,7 @@
 ### [Home](Home)
 - [Installation](Installing)
 - [Tutorial](Tutorial)
+- [Upcoming features](Upcoming)
 
 ### [API reference](Reference)
 - [Camera](Camera)
