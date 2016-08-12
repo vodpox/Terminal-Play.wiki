@@ -6,7 +6,7 @@
 
 ### Other
 - [ ] Full documentation
-- [ ] onEnter() function in Scene that would be called each time when that Scene is set as current
+- [x] onEnter() function in Scene that would be called each time when that Scene is set as current
 
 
 ## These features are planned in the future:
