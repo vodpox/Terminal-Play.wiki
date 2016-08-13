@@ -4,7 +4,7 @@
 - [Upcoming features](Upcoming)
 
 ### [API reference](Reference)
-- [Camera](Camera) _(upcoming feature in 1.0.0 release)_
+<!-- - [Camera](Camera) -->
 - [Game](Game)
 - [Graphics](Graphics)
   - [Format enum](Format)
