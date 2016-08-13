@@ -16,7 +16,12 @@ In Terminal Play Graphics class is responsible for putting text in the terminal 
 
 - `void addToScreen(int x, int y, std::string text)`
 
-  Takes coordinates and text. It will print the text starting from given coordinates. Uses screen coordinates (World coordinates + [Scene's](Scene) [Camera](Camera) coordinates).
+  Takes coordinates and text. It will print the text starting from given coordinates. Uses screen coordinates (given coordinates + current [Scene's](Scene) [Camera](Camera) coordinates).
+
+
+- `void addToScreen(int x, int y, std::string text, Camera * camera)`
+
+  Takes coordinates and text. It will print the text starting from given coordinates. Uses screen coordinates (given coordinates + given [Camera's](Camera) coordinates).
 
 - `void setFormat(Format format)`
 
@@ -29,3 +34,7 @@ In Terminal Play Graphics class is responsible for putting text in the terminal 
 - `void resetFormat()`
 
   Removes all [Formats](Format) that have been added.
+
+- `void setCamera(Camera * camera)`
+
+  Sets which [Camera](Camera) should be used to render next frame.
