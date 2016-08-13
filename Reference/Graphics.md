@@ -1,5 +1,3 @@
-# This page is WIP
-
 In Terminal Play Graphics class is responsible for putting text in the terminal window and refreshing it. You use it for everything you draw.
 
 ### Functions
@@ -14,20 +12,20 @@ In Terminal Play Graphics class is responsible for putting text in the terminal 
 
 - `void addToWorld(int x, int y, std::string text)`
 
-desc
+  Takes coordinates and text. It will print the text starting from given coordinates. Uses world coordinates.
 
 - `void addToScreen(int x, int y, std::string text)`
 
-desc
+  Takes coordinates and text. It will print the text starting from given coordinates. Uses screen coordinates (World coordinates + [Scene's](Scene) [Camera](Camera) coordinates).
 
 - `void setFormat(Format format)`
 
-desc
+  Adds given [Format](Format). Formats that you add will give various effects to printed text.
 
 - `void unsetFormat(Format format)`
 
-desc
+  Removes given [Format](Format).
 
 - `void resetFormat()`
 
-desc
+  Removes all [Formats](Format) that have been added.
