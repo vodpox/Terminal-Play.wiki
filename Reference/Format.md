@@ -1,4 +1,4 @@
-Format enumeration represents all the different effects that your text can have. In the future this list might be expanded but currently it is as follows:
+Format enumeration represents all the different effects that your text can have (not available on [Windows](Windows)). In the future this list might be expanded but currently it is as follows:
 
 ### Foreground (text) color:
 
