@@ -1,4 +1,4 @@
-These instructions will guide you trough building Terminal play and running an example project to test it.
+These instructions will guide you trough building Terminal play and running an example project to test it. They are written with Unix like system in mind but tutorial for Windows should be written when the project switches to `cmake`.
 
 ### Prerequisites
 
