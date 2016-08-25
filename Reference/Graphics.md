@@ -1,5 +1,7 @@
 In Terminal Play Graphics class is responsible for putting text in the terminal window and refreshing it. You use it for everything you draw.
 
+Please remember that text formatting on Windows is not possible at this time!
+
 ### Functions
 
 - `int getTerminalSizeX()`
